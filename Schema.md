@@ -33,6 +33,28 @@ _Even though multiple retailers will carry the same product we will need to dupl
  - **sub_category**: references the category collection
  - **size**: Dimensions of the product
  - **weight**: Shipping weight of the product
+ - **created**: Date of creation, may be auto generated
+ - **created_by**: Reference the user collection, person creating the product
+ - **last_updated**: date of last update to product information, auto generated
+ - **last_updated_by**: references the user table, person that updated the product
+ - **manufacturer**: The name of the manufacturer
+
+# Product_Retailer [product_retailer]
+_Defines which product a retailer carries._
+ - **id**: Unique system generated id
+ - **retailer**: reference to retailer collection
+ - **product**: reference to product collection
+ - **current_price**: the current in force price
  - **special**: Boolean if this product is on special.
- - **retailer**: reference the retailers collection
+ - **quantity**: The current quantity in stock
+ - **quantity_history**: sub collection that tracks the history of quantities of this product for this retailer.
+   - **date**: The date of the event
+   - **amount**: The amount of change in the quantity. Use negative numbers to remove items from stock.
+   - **event**: What caused the change: purchase, restock, adjustment
+ - **price_history**: array of price changes over time
+   - **date_inforce**: date this price comes into force 
+   - **price**: the price at this date
+   - **changed_by**: reference to the user collection, the person making the price change
+
+
 
